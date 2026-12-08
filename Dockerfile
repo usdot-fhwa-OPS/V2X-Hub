@@ -4,7 +4,7 @@ FROM ubuntu:$UBUNTU_VERSION AS build-environment
 ARG SKIP_PLUGINS=""
 ARG J2735_VERSION=2024
 ENV DEBIAN_FRONTEND=noninteractive
-COPY scripts/install_dependencies.sh scripts/stol-apt-repository.gpg /usr/local/bin/
+COPY scripts/install_dependencies.sh /usr/local/bin/
 RUN /usr/local/bin/install_dependencies.sh
 
 # build out ext components
@@ -30,7 +30,7 @@ RUN ldconfig
 # run final image
 FROM ubuntu:$UBUNTU_VERSION AS v2xhub
 ENV DEBIAN_FRONTEND=noninteractive
-COPY scripts/deployment_dependencies.sh scripts/stol-apt-repository.gpg /usr/local/bin/
+COPY scripts/deployment_dependencies.sh /usr/local/bin/
 RUN /usr/local/bin/deployment_dependencies.sh
 
 COPY --chown=plugin:adm --chmod=555 ./container /home/V2X-Hub/container/
